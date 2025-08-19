@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Beach with Flying Bird</title>
+    
+    <!-- EMBEDDED CSS START -->
+    <style>
+        /* Basic setup for a full-screen, scrollable page */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scrolling */
+            background-color: #f0f0f0;
+        }
+
+        /* The beautiful sunset background from your vision */
+        .sunset-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(to top, #ff6e40, #ffc107, #ffd700);
+            z-index: -1; /* Puts the background behind all other content */
+        }
+
+        /* This is the container for the bird. The 'sticky' property goes here */
+        .bird-container {
+            position: sticky;
+            top: 20px; /* How far from the top the bird will stick */
+            width: 100%;
+            height: 100px; /* Give it some height for the animation */
+            z-index: 1000;
+        }
+
+        /* This element actually flies horizontally across the screen */
+        .bird-wrapper {
+            position: absolute;
+            left: 0;
+            top: 0;
+            animation: fly 10s linear infinite; /* The 'fly' animation runs forever */
+            transform-origin: 50% 50%;
+        }
+
+        /* The bird's body (a simple triangle) and positioning for the wings */
+        .bird-body {
+            width: 0; 
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 30px solid #5a3e2a; /* Simple brown triangle for the body */
+            position: relative;
+            transform: rotate(180deg);
+        }
+
+        /* The two wings */
+        .bird-wing {
+            position: absolute;
+            top: 15px;
+            width: 40px;
+            height: 15px;
+            background: #5a3e2a;
+            border-radius: 50%;
+            transform-origin: center right; /* Crucial for the flapping animation */
+        }
+
+        .bird-wing.left {
+            left: -35px; /* Position the wing to the left */
+            animation: flap 0.5s infinite alternate; /* The 'flap' animation runs forever */
+        }
+
+        .bird-wing.right {
+            left: -5px; /* Position the wing to the right */
+            animation: flap 0.5s infinite alternate;
+        }
+
+        /* The animation for flying across the screen */
+        @keyframes fly {
+            0% { transform: translateX(-10%); }
+            100% { transform: translateX(110%); }
+        }
+
+        /* The animation for flapping the wings */
+        @keyframes flap {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(30deg); }
+        }
+
+        /* Just some styling for the main content to make it readable */
+        .main-content {
+            position: relative;
+            margin: 0 auto;
+            padding: 20px;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 100vh; /* Push the content down below the initial viewport */
+            z-index: 1; /* Make sure it appears above the background */
+        }
+    </style>
+    <!-- EMBEDDED CSS END -->
+
+</head>
+<body>
+
+    <!-- This is the container for the sunset background -->
+    <div class="sunset-background"></div>
+
+    <!-- This is the container for the bird. The 'sticky' property goes here -->
+    <div class="bird-container">
+        <!-- This is the bird itself. We'll animate it -->
+        <div class="bird-wrapper">
+            <div class="bird-body"></div>
+            <div class="bird-wing left"></div>
+            <div class="bird-wing right"></div>
+        </div>
+    </div>
+
+    <!-- Main content of the webpage to allow for scrolling -->
+    <div class="main-content">
+        <h1>Welcome to Retirement Beach</h1>
+        <p>A place where the sun always sets perfectly and life moves at a peaceful pace.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>Vivamus a nisl vel turpis ullamcorper blandit. Donec id leo eu quam sollicitudin facilisis. Proin ullamcorper metus ut justo lacinia, a suscipit lectus tempor. Aenean scelerisque, sapien at cursus feugiat, justo metus rhoncus enim, sit amet vestibulum libero quam vitae dolor. Nulla facilisi. Sed non metus ac tortor efficitur iaculis. Nunc tincidunt quam nec justo volutpat, ac eleifend arcu varius.</p>
+        <p>Sed auctor sem at lacus tincidunt, in tincidunt leo convallis. Suspendisse potenti. Nam a magna id sapien congue placerat. In hac habitasse platea dictumst. Curabitur sed nisl non nisi elementum facilisis. Praesent eget purus ac sem convallis feugiat. Integer ut mauris eu mauris gravida vestibulum. Vivamus eu justo vitae nisi aliquet semper ut eu sem. Sed a justo non justo semper bibendum. Aenean quis nisl vel felis posuere efficitur.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>Vivamus a nisl vel turpis ullamcorper blandit. Donec id leo eu quam sollicitudin facilisis. Proin ullamcorper metus ut justo lacinia, a suscipit lectus tempor. Aenean scelerisque, sapien at cursus feugiat, justo metus rhoncus enim, sit amet vestibulum libero quam vitae dolor. Nulla facilisi. Sed non metus ac tortor efficitur iaculis. Nunc tincidunt quam nec justo volutpat, ac eleifend arcu varius.</p>
+        <p>Sed auctor sem at lacus tincidunt, in tincidunt leo convallis. Suspendisse potenti. Nam a magna id sapien congue placerat. In hac habitasse platea dictumst. Curabitur sed nisl non nisi elementum facilisis. Praesent eget purus ac sem convallis feugiat. Integer ut mauris eu mauris gravida vestibulum. Vivamus eu justo vitae nisi aliquet semper ut eu sem. Sed a justo non justo semper bibendum. Aenean quis nisl vel felis posuere efficitur.</p>
+    </div>
+
+</body>
+</html>
